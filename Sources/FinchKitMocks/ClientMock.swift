@@ -108,6 +108,10 @@ public final actor ClientMock: Client {
         .preview
     }
     
+    public func delete(_ item: Item) async throws {
+        
+    }
+    
     
     
     // MARK: - Private Functions
