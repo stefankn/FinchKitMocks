@@ -29,15 +29,23 @@ public final actor ClientMock: Client {
     // MARK: Client Functions
     
     public func connect(to url: URL) async throws {
-        
+
+    }
+
+    public func disconnect() {
+        url = nil
     }
     
-    public func getAlbums(type: AlbumType?, sorting: Sorting = .added, limit: Int) async throws -> Pager<Album> {
-        Pager(items: Album.preview(10), total: 20, limit: limit, page: 1, type: type, sorting: .added)
+    public func getAlbums(filter: AlbumFilter, sorting: Sorting = .added, limit: Int, source: LibrarySource = .automatic) async throws -> Pager<Album, AlbumFilter> {
+        Pager(items: Album.preview(10), total: 20, limit: limit, page: 1, filter: filter, sorting: .added)
     }
     
-    public func getNextPage(_ pager: Pager<Album>) async throws -> Pager<Album> {
-        Pager(items: Album.preview(10), total: 20, limit: pager.limit, page: pager.page, type: pager.type, sorting: pager.sorting)
+    public func getAlbum(for id: Int) async throws -> FinchKit.Album {
+        .preview
+    }
+    
+    public func getNextPage(_ pager: Pager<Album, AlbumFilter>) async throws -> Pager<Album, AlbumFilter> {
+        Pager(items: Album.preview(10), total: 20, limit: pager.limit, page: pager.page, filter: pager.filter, sorting: pager.sorting)
     }
     
     public func getItems(for album: Album) async throws -> [Item] {
@@ -48,12 +56,12 @@ public final actor ClientMock: Client {
         PlaylistEntry.preview(20)
     }
     
-    public func getSingletons(type: AlbumType?, sorting: Sorting = .added, limit: Int) async throws -> Pager<Item> {
-        Pager(items: Item.preview(20), total: 20, limit: 10, page: 1, type: type, sorting: .added)
+    public func getSingletons(filter: SingletonFilter?, sorting: Sorting = .added, limit: Int, source: LibrarySource = .automatic) async throws -> Pager<Item, SingletonFilter> {
+        Pager(items: Item.preview(20), total: 20, limit: 10, page: 1, filter: filter, sorting: .added)
     }
     
-    public func getNextPage(_ pager: Pager<Item>) async throws -> Pager<Item> {
-        Pager(items: Item.preview(20), total: 20, limit: 10, page: 1, type: nil, sorting: .added)
+    public func getNextPage(_ pager: Pager<Item, SingletonFilter>) async throws -> Pager<Item, SingletonFilter> {
+        Pager(items: Item.preview(20), total: 20, limit: 10, page: 1, filter: nil, sorting: .added)
     }
     
     public func path(for album: Album) async throws -> String {
@@ -84,6 +92,10 @@ public final actor ClientMock: Client {
         Playlist.preview(20)
     }
     
+    public func getPlaylist(for id: Int) async throws -> Playlist {
+        .preview
+    }
+    
     public func createPlaylist(name: String, description: String?, items: [Item]?) async throws -> Playlist {
         .preview
     }
@@ -92,7 +104,11 @@ public final actor ClientMock: Client {
         
     }
     
-    public func add(_ item: Item, to playlist: Playlist) async throws -> PlaylistEntry {
+    public func add(_ items: [Item], to playlist: Playlist) async throws -> [PlaylistEntry] {
+        [.preview]
+    }
+    
+    public func uploadArtwork(_ imageData: Data, for playlist: FinchKit.Playlist) async throws -> Playlist {
         .preview
     }
     
@@ -100,16 +116,28 @@ public final actor ClientMock: Client {
         
     }
     
-    public func update(_ item: Item, artist: String, artists: String, title: String) async throws -> Item {
+    public func update(_ item: Item, artist: String, title: String) async throws -> Item {
         .preview
     }
     
-    public func update(_ album: Album, artist: String, title: String, artworkPath: String?) async throws -> Album {
+    public func update(_ album: Album, artist: String, title: String, type: String, artworkPath: String?) async throws -> Album {
         .preview
     }
     
     public func delete(_ item: Item) async throws {
         
+    }
+    
+    public func artworkURL(for playlist: FinchKit.Playlist) -> URL? {
+        nil
+    }
+    
+    public func removeArtwork(for playlist: FinchKit.Playlist) async throws -> Playlist {
+        .preview
+    }
+    
+    public func thumbnailURL(for discogsArtistId: Int?) -> URL? {
+        nil
     }
     
     

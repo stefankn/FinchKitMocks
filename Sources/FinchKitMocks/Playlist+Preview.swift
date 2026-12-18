@@ -13,7 +13,7 @@ extension Playlist {
     // MARK: - Properties
     
     public static var preview: Playlist {
-        .init(id: 1, name: "Sample playlist", description: "Playlist description", createdAt: .distantPast, updatedAt: .now)
+        .init(id: 1, name: "Sample playlist", description: "Playlist description", isArtworkAvailable: false, createdAt: .distantPast, updatedAt: .now)
     }
     
     
@@ -21,7 +21,7 @@ extension Playlist {
     // MARK: - Functions
     
     public static func preview(id: Int) -> Playlist {
-        .init(id: id, name: "Playlist \(id)", description: "Playlist description", createdAt: .distantPast, updatedAt: .now)
+        .init(id: id, name: "Playlist \(id)", description: "Playlist description", isArtworkAvailable: false, createdAt: .distantPast, updatedAt: .now)
     }
     
     public static func preview(_ count: Int) -> [Playlist] {
