@@ -96,6 +96,10 @@ public final actor ClientMock: Client {
         SimilarArtist.preview(12)
     }
     
+    public func getPreviews(for artist: SimilarArtist) async throws -> ArtistPreviews? {
+        artist.musicBrainzId == nil ? nil : .preview
+    }
+    
     public func similarArtistThumbnailURL(for artist: SimilarArtist) -> URL? {
         artist.musicBrainzId == nil ? nil : getRandomArtwork()
     }
