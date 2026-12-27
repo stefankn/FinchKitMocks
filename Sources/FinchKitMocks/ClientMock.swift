@@ -44,6 +44,10 @@ public final actor ClientMock: Client {
         .preview
     }
     
+    public func getAlbums(artistId: Int, sorting: Sorting = .added, source: LibrarySource = .automatic) async throws -> [Album] {
+        Album.preview(8)
+    }
+    
     public func getNextPage(_ pager: Pager<Album, AlbumFilter>) async throws -> Pager<Album, AlbumFilter> {
         Pager(items: Album.preview(10), total: 20, limit: pager.limit, page: pager.page, filter: pager.filter, sorting: pager.sorting)
     }
@@ -62,6 +66,30 @@ public final actor ClientMock: Client {
     
     public func getNextPage(_ pager: Pager<Item, SingletonFilter>) async throws -> Pager<Item, SingletonFilter> {
         Pager(items: Item.preview(20), total: 20, limit: 10, page: 1, filter: nil, sorting: .added)
+    }
+    
+    public func getSingletons(artistId: Int, sorting: Sorting = .added, source: LibrarySource = .automatic) async throws -> [Item] {
+        Item.preview(5)
+    }
+    
+    public func getArtist(id: Int) async throws -> Artist? {
+        .preview
+    }
+    
+    public func artistBackgroundURL(for artist: Artist) -> URL? {
+        artist.hasBackground ? getRandomArtwork() : nil
+    }
+    
+    public func artistImageURL(for artist: Artist) -> URL? {
+        artist.hasImage ? getRandomArtwork() : nil
+    }
+    
+    public func artistThumbnailURL(for artist: Artist) -> URL? {
+        artist.hasThumbnail ? getRandomArtwork() : nil
+    }
+    
+    public func artistLogoURL(for artist: Artist) -> URL? {
+        nil
     }
     
     public func path(for album: Album) async throws -> String {
